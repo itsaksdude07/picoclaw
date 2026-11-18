@@ -15,6 +15,8 @@ RUN go mod download
 COPY . .
 RUN make build
 
+Copy source and build
+
 # ============================================================
 # Stage 2: Minimal runtime image
 # ============================================================
@@ -27,6 +29,9 @@ COPY --from=builder /src/build/picoclaw /usr/local/bin/picoclaw
 
 # Copy builtin skills
 COPY --from=builder /src/skills /opt/picoclaw/skills
+
+
+CMD ["gateway n565"]
 
 # Create picoclaw home directory
 RUN mkdir -p /root/.picoclaw/workspace/skills && \
